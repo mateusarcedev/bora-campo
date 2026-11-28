@@ -1,0 +1,3 @@
+import {test} from "node:test";import assert from "node:assert/strict";import {matchesSearch,compareValues} from "../lib/table-search.ts";
+test("search is accent insensitive and combines tokens across columns",()=>{assert.equal(matchesSearch(["João","Futebol sub-12","Wellhub"],"joao wellhub"),true);assert.equal(matchesSearch(["João","Futebol"],"joao vôlei"),false);assert.equal(matchesSearch([null,42],"42"),true);assert.equal(matchesSearch(["João"],"   "),true)});
+test("numeric and natural order",()=>{assert.ok(compareValues(2,10)<0);assert.ok(compareValues("Campo 2","Campo 10")<0);assert.equal(compareValues("João","Joao"),0)});
