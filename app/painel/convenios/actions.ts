@@ -1,0 +1,8 @@
+"use server";
+import {ownedArena,uuid,field} from "@/lib/owner-arena";
+import {isProvider} from "@/lib/benefits";
+import {redirect,notFound} from "next/navigation";
+import {revalidatePath} from "next/cache";
+function done(arena:string,message:string,error=false,extra:Record<string,string>={}):never{revalidatePath("/painel/convenios");revalidatePath("/painel/alunos");redirect("/painel/convenios?"+new URLSearchParams({arena,...extra,[error?"erro":"mensagem"]:message}).toString())}
+export async function saveBenefit(arena:string,provider:string,form:FormData){const {supabase}=await ownedArena(arena);if(!isProvider(provider))notFound();const conditions=field(form,"conditions"),services=[...new Set(form.getAll("services").map(String))];if(conditions.length>500||services.length>500||!services.every(uuid))done(arena,"Confira os serviços e condições.",true);const {error}=await supabase.rpc("save_arena_benefit",{p_arena:arena,p_provider:provider,p_active:form.has("active"),p_conditions:conditions,p_services:services});done(arena,error?"Não foi possível salvar a configuração.":"Configuração do convênio salva.",!!error)}
+export async function markAccess(arena:string,classId:string,entry:string,enrollment:string,confirmed:boolean){const {supabase}=await ownedArena(arena);if(![classId,entry,enrollment].every(uuid))notFound();const {error}=await supabase.rpc("record_arena_benefit_access",{p_arena:arena,p_class:classId,p_entry:entry,p_enrollment:enrollment,p_confirmed:confirmed});done(arena,error?"Não foi possível registrar. Confira o convênio, serviço e aula.":confirmed?"Conferência manual registrada.":"Conferência revogada.",!!error,{turma:classId,aula:entry})}
