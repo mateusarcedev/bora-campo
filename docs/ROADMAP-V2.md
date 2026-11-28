@@ -24,3 +24,5 @@ Design transversal: docs/UI-MOTION.md e Doop. Não anunciar como concluído o qu
 Congelar integração financeira e enforcement comercial até conclusão dos fluxos operacionais, UI, onboarding e homologação. Não criar novas cobranças ou credenciais. UI-11: DatePicker compartilhado, Popover e Dialog do catálogo; validar no navegador. Próximos: edição de alunos e ciclo de matrícula, turmas, multiusuário, QA e documentação.
 
 M01.3 complemento: busca por nome/responsável e edição de cadastro do aluno, com RLS e atualização restrita aos campos de contato e nome. Testes de isolamento e imutabilidade do vínculo passaram. Matrícula, reajuste e renovação de turma ainda pendentes.
+
+UX-01 complemento: modal compartilhado AppDialog (Radix), migrados 4 modais da agenda/demo, editor de ensino da demo, contato da arena e catálogo real. Fechamento por Escape, foco restaurado, clique externo não descarta formulário por padrão; calendário com rolagem interna e rodapé fixo. Validação de interação pendente. Gateway permanece congelado.
