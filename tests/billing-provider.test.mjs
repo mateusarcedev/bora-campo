@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import {createHmac} from "node:crypto";
+import {test} from "node:test";
+import {createSandboxCheckout,parseSandboxCheckout,verifyWebhook} from "../lib/billing/abacatepay.ts";
+const input={externalId:"intent-test-123",productId:"prod_example",customerId:"cust_example",amountCents:9990,returnUrl:"https://example.invalid/back",completionUrl:"https://example.invalid/done",methods:["CARD"]};
+const response={success:true,error:null,data:{id:"bill_example",url:"https://app.abacatepay.com/pay/bill_example",externalId:input.externalId,amount:9990,devMode:true,status:"PENDING",customerId:input.customerId,items:[{id:input.productId,quantity:1}]}};
+test("sandbox checkout uses the official endpoint and externalId",async()=>{const mock=async(url,opts)=>{assert.equal(url,"https://api.abacatepay.com/v2/subscriptions/create");assert.equal(opts.redirect,"error");assert.equal(JSON.parse(opts.body).externalId,input.externalId);return new Response(JSON.stringify(response))};assert.equal((await createSandboxCheckout(input,"abc_dev_test",mock)).id,"bill_example")});
+test("rejects live credentials before network call",async()=>{await assert.rejects(createSandboxCheckout(input,"abc_prod_test",async()=>{throw new Error("network called")}),/Sandbox API key required/)});
+test("rejects live responses, wrong prices and identities, malicious redirects",()=>{for(const patch of [{devMode:false},{amount:1},{externalId:"other"},{customerId:"cust_other"},{items:[]},{url:"https://evil.example/pay"}])assert.throws(()=>parseSandboxCheckout({...response,data:{...response.data,...patch}},input))});
+test("webhook checks raw body and both credentials",()=>{const raw=Buffer.from('{"id":"evt_example"}'),key="public-signing-test-key",secret="test-secret-32-characters-minimum-123";const sig=createHmac("sha256",key).update(raw).digest("base64");assert.equal(verifyWebhook(raw,secret,sig,secret,key),true);assert.equal(verifyWebhook(Buffer.from(raw.toString()+" "),secret,sig,secret,key),false);assert.equal(verifyWebhook(raw,"wrong",sig,secret,key),false);assert.equal(verifyWebhook(raw,secret,"bad",secret,key),false)});
