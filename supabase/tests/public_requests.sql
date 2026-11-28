@@ -1,0 +1,48 @@
+do $test$
+declare u uuid:=gen_random_uuid();v uuid:=gen_random_uuid();w uuid:=gen_random_uuid();a uuid:=gen_random_uuid();c uuid:=gen_random_uuid();s uuid:=gen_random_uuid();t uuid:=gen_random_uuid();cl uuid;req uuid;req2 uuid;rq3 uuid;rq4 uuid;st_id uuid:=gen_random_uuid();d date:=(now() at time zone 'America/Manaus')::date+7;st timestamptz;snap jsonb;
+begin
+ begin
+ insert into auth.users(id,email,email_confirmed_at) values(u,u::text||'@example.invalid',now()),(v,v::text||'@example.invalid',now()),(w,w::text||'@example.invalid',now());
+ insert into public.arenas(id,owner_id,slug,name,neighborhood,address,contact_phone,published,online_requests) values(a,u,'test-'||a,'Arena teste','Teste','Rua teste 123','92999990000',true,true);
+ insert into public.courts(id,arena_id,name,sport) values(c,a,'Campo','society');
+ insert into public.court_rates(court_id,weekday,starts_at,ends_at,price_cents) values(c,extract(dow from d)::smallint,'15:00','19:00',10000);
+ insert into public.arena_services(id,arena_id,name,sport,service_type,billing_type,price_cents,published) values(s,a,'Aula','society','group','monthly',14000,true);
+ insert into public.arena_teachers(id,arena_id,name) values(t,a,'Professor teste');
+ perform set_config('request.jwt.claim.sub',u::text,true);execute 'set local role authenticated';
+ cl:=public.create_arena_class(a,s,t,c,'Turma',1,'',array[extract(dow from d)::smallint],d,d+7,'16:00','17:00');
+ update public.arena_classes set published=true where id=cl;
+ execute 'reset role';execute 'set local role anon';
+ snap:=public.public_arena_snapshot(a,d);
+ if jsonb_array_length(snap->'slots')<>3 or jsonb_array_length(snap->'classes')<>1 or jsonb_array_length(snap->'services')<>1 then raise exception 'Bad public projection';end if;
+ if snap::text like '%Professor teste%' or has_table_privilege('anon','public.arena_requests','select') or has_table_privilege('anon','public.calendar_entries','select') then raise exception 'Private records exposed';end if;
+ execute 'reset role';st:=(d+'15:00'::time) at time zone 'America/Manaus';
+ perform set_config('request.jwt.claim.sub',v::text,true);execute 'set local role authenticated';
+ req:=public.submit_arena_request(a,'reservation',c,st,'Visitante teste','92999990000');
+ rq3:=public.submit_arena_request(a,'enrollment',cl,null,'Responsável teste','92999990000');
+ if exists(select 1 from public.calendar_entries where customer_id=v) then raise exception 'Pending created calendar';end if;
+ begin perform public.submit_arena_request(a,'reservation',c,st,'Visitante teste','92999990000');raise exception 'Duplicate accepted';exception when unique_violation then null;end;
+ begin perform public.resolve_arena_request(req,'confirmed');raise exception 'Customer approved own request';exception when insufficient_privilege then null;end;
+ perform set_config('request.jwt.claim.sub',w::text,true);
+ if exists(select 1 from public.arena_requests where id=req) then raise exception 'Cross-customer leak';end if;
+ req2:=public.submit_arena_request(a,'reservation',c,st,'Outro visitante','92999990001');
+ perform set_config('request.jwt.claim.sub',u::text,true);
+ perform public.resolve_arena_request(req,'confirmed');
+ if not exists(select 1 from public.calendar_entries where customer_id=v and source='online' and price_cents=10000) then raise exception 'Booking missing';end if;
+ begin perform public.resolve_arena_request(req2,'confirmed');raise exception 'Duplicate approval';exception when raise_exception then if sqlerrm<>'Slot or price changed' then raise;end if;end;
+ perform public.resolve_arena_request(rq3,'contacted');
+ if jsonb_array_length(public.public_arena_snapshot(a,d)->'slots')<>2 then raise exception 'Confirmed slot still public';end if;
+ insert into public.arena_students(id,arena_id,name) values(st_id,a,'Aluno teste');
+ insert into public.arena_enrollments(arena_id,class_id,student_id,monthly_price_cents,due_day) values(a,cl,st_id,0,10);
+ perform set_config('request.jwt.claim.sub',w::text,true);rq4:=public.submit_arena_request(a,'enrollment',cl,null,'Responsável teste','92999990000');
+ if not exists(select 1 from public.arena_requests where id=rq4 and kind='waitlist') then raise exception 'Full class not waitlisted';end if;
+ perform public.resolve_arena_request(rq4,'cancelled');
+ perform set_config('request.jwt.claim.sub',u::text,true);
+ update public.calendar_entries set status='cancelled' where customer_id=v and source='online';
+ if not exists(select 1 from public.arena_requests where id=req and status='cancelled') then raise exception 'Cancellation did not sync';end if;
+ if jsonb_array_length(public.public_arena_snapshot(a,d)->'slots')<>3 then raise exception 'Cancelled slot not released';end if;
+ update public.arena_services set published=false where id=s;
+ if jsonb_array_length(public.public_arena_snapshot(a,d)->'classes')<>0 then raise exception 'Unpublished service class exposed';end if;
+ execute 'reset role';raise exception using errcode='ZX001',message='rollback fixture';
+ exception when sqlstate 'ZX001' then raise notice 'PASS: publication, request isolation, waitlist, approval and cancellation';end;
+end $test$;
+select 'PASS: full M02 smoke; fixture rolled back' as result;
