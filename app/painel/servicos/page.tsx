@@ -10,7 +10,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{arena?:
 }
 async function Catalog({arena}:{arena:string}){
  const {supabase}=await requireOwner();
- const {data,error}=await supabase.from("arena_services").select("id,arena_id,name,sport,service_type,billing_type,price_cents,description,active").eq("arena_id",arena).order("created_at");
+ const {data,error}=await supabase.from("arena_services").select("id,arena_id,name,sport,service_type,billing_type,price_cents,description,active,published").eq("arena_id",arena).order("created_at");
  if(error)return <p className="bc-info" role="alert">Não foi possível carregar os serviços. Atualize a página.</p>;
  return <ServiceCatalog key={arena} arena={arena} services={(data??[]) as ArenaService[]}/>;
 }

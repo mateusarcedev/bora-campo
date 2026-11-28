@@ -1,18 +1,19 @@
 "use server";
 import {redirect} from "next/navigation";
 import {createClient} from "@/lib/supabase/server";
+import {safeNext} from "@/lib/public-requests";
 import {APP_ORIGIN,requireOwner} from "@/lib/auth";
 const field=(form:FormData,name:string)=>{const v=form.get(name);return typeof v==="string"?v:""};
 const emailField=(f:FormData)=>field(f,"email").trim().toLowerCase();
 const validEmail=(v:string)=>v.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 function go(path:string,message:string){redirect(path+"?mensagem="+encodeURIComponent(message))}
 export async function login(form:FormData){
- const email=emailField(form),password=field(form,"password");
- if(!validEmail(email)||!password||password.length>128)go("/entrar","Verifique o e-mail e a senha.");
+ const email=emailField(form),password=field(form,"password"),next=safeNext(field(form,"next"));
+ if(!validEmail(email)||!password||password.length>128)redirect("/entrar?"+new URLSearchParams({next,mensagem:"Verifique o e-mail e a senha."}));
  const supabase=await createClient();
  const {error}=await supabase.auth.signInWithPassword({email,password});
- if(error)go("/entrar","Não foi possível entrar. Confira seus dados e a confirmação do e-mail.");
- redirect("/painel");
+ if(error)redirect("/entrar?"+new URLSearchParams({next,mensagem:"Não foi possível entrar. Confira seus dados e a confirmação do e-mail."}));
+ redirect(next);
 }
 export async function signup(form:FormData){
  const email=emailField(form),password=field(form,"password"),name=field(form,"name").trim();

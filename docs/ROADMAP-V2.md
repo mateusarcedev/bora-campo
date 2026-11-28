@@ -7,7 +7,7 @@
 - M01.4 convênios TotalPass/Wellhub: configuração por arena e serviço, matrícula por origem sem mensalidade particular, conferência manual por ocorrência e registro de autor/data. Sem integração ou repasse externo. Testes SQL de elegibilidade, isolamento e separação financeira passaram; QA autenticado pendente.
 
 ## M02 — Página pública e reservas
-Publicação por serviço, horários reais, solicitação de matrícula/experimental, lista de espera, validação transacional de reservas, antispam, políticas de cancelamento.
+M02: publicação opt-in por serviço/turma, disponibilidade real por data (locação de uma hora, até 30 dias), pedidos autenticados de reserva/matrícula/experimental/lista de espera, fila do proprietário e aprovação transacional. Cliente acompanha e cancela pedidos pendentes; cancelamento na agenda sincroniza status. Limites básicos por conta; sem pagamento ou matrícula automáticos. Pendente QA autenticado, proteção antispam complementar, notificações, políticas comerciais de cancelamento e publicação de funcionalidades na landing.
 ## M03 — Planos e assinaturas
 Free/Essencial 59,90/Pro 99,90/Premium 149,90 planejado; 30 dias de trial server-side, quotas e entitlements. Selecionar gateway em sandbox depois de verificar CNPJ e tarifas. Webhooks autenticados e idempotentes; nenhum gateway ativo nem cobrança real até homologação.
 ## M04 — Super Admin
