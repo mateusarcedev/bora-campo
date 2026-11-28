@@ -26,3 +26,5 @@ Congelar integração financeira e enforcement comercial até conclusão dos flu
 M01.3 complemento: busca por nome/responsável e edição de cadastro do aluno, com RLS e atualização restrita aos campos de contato e nome. Testes de isolamento e imutabilidade do vínculo passaram. Matrícula, reajuste e renovação de turma ainda pendentes.
 
 UX-01 complemento: modal compartilhado AppDialog (Radix), migrados 4 modais da agenda/demo, editor de ensino da demo, contato da arena e catálogo real. Fechamento por Escape, foco restaurado, clique externo não descarta formulário por padrão; calendário com rolagem interna e rodapé fixo. Validação de interação pendente. Gateway permanece congelado.
+
+UX-02a: dashboard activity chart (Recharts) and shared module palette (cmdk), accessible data table fallback and loading skeleton. Counts by start date in Manaus, last seven days; real query bounded to 1000 records and fails visibly if truncated. Demo derives from in-memory entries and classes. No payment or schema changes. Next: tables and detailed mobile QA; Motion/Storybook remain pending.
