@@ -13,7 +13,7 @@ M03.1 catálogo comercial versionado, assinatura piloto por arena, teste Pro ún
 ## M04 — Super Admin
 M04.1: RBAC privado, super_admin e support_readonly, painel /admin com métricas reais, busca/paginação de arenas e assinaturas, notas de suporte auditadas. Sem concessão automática de privilégio; provisionamento explícito necessário. Testes SQL de autorização/revogação e auditoria aprovados. Pendente gestão de assinaturas com gateway, cupons, permissões multiusuário, edição administrativa, homologação autenticada.
 ## M05 — Onboarding e comunicação
-E-mails, SMTP, recuperação, onboarding assistido e avisos.
+M05.1 checklist de configuração da primeira arena baseado em dados reais. E-mails transacionais, SMTP, recuperação homologada e avisos ainda pendentes.
 ## M06 — Segurança e QA
 RLS, testes autenticados entre tenants, backups, monitoramento, LGPD, QA visual e acessibilidade. Validar planos de infraestrutura comerciais.
 ## M07 — Comercial
