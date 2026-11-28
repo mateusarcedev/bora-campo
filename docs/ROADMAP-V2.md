@@ -9,7 +9,7 @@
 ## M02 — Página pública e reservas
 M02: publicação opt-in por serviço/turma, disponibilidade real por data (locação de uma hora, até 30 dias), pedidos autenticados de reserva/matrícula/experimental/lista de espera, fila do proprietário e aprovação transacional. Cliente acompanha e cancela pedidos pendentes; cancelamento na agenda sincroniza status. Limites básicos por conta; sem pagamento ou matrícula automáticos. Pendente QA autenticado, proteção antispam complementar, notificações, políticas comerciais de cancelamento e publicação de funcionalidades na landing.
 ## M03 — Planos e assinaturas
-Free/Essencial 59,90/Pro 99,90/Premium 149,90 planejado; 30 dias de trial server-side, quotas e entitlements. Selecionar gateway em sandbox depois de verificar CNPJ e tarifas. Webhooks autenticados e idempotentes; nenhum gateway ativo nem cobrança real até homologação.
+M03.1 catálogo comercial versionado, assinatura piloto por arena, teste Pro único de 720 horas por arena iniciado pelo proprietário, cálculo de expiração/entitlements no banco, preferência não vinculante, tela Meu plano, quotas iniciais em triggers. Enforcement desativado por padrão; revisão de cobertura e concorrência antes de ativar. M03.2 AbacatePay v2 sandbox: checkout, reconciliação e webhooks, sem cobranças reais até homologação e confirmação de elegibilidade. M03.3 ciclo de assinatura, faturas, inadimplência, cancelamento, cupons e gestão de usuários. Pendente integração real, credenciais de sandbox, QA e ativação comercial.
 ## M04 — Super Admin
 RBAC não baseado em metadata editável, gestão clientes/assinaturas, auditoria, métricas e suporte.
 ## M05 — Onboarding e comunicação
