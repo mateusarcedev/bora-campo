@@ -1,3 +1,4 @@
+import {FieldDate} from "@/components/field-date";
 import {FieldSelect} from "@/components/field-select";
 import Link from "next/link";
 import {requireOwner} from "@/lib/auth";
@@ -33,7 +34,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{arena?:
  <label className="bc-label">Professor<FieldSelect name="teacher" className="bc-field" required>{active.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</FieldSelect></label><label className="bc-label">Campo / quadra<FieldSelect name="court" className="bc-field" required>{cs.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</FieldSelect></label>
  <label className="bc-label">Nível / faixa etária<input className="bc-field" name="level" maxLength={100}/></label><label className="bc-label">Capacidade<input className="bc-field" name="capacity" type="number" min="1" max="500" defaultValue="12" required/></label>
  <fieldset className="bc-class-days"><legend>Dias da semana</legend><div className="demo-days">{days.map((d,i)=><label className="arena-check" key={d}><input type="checkbox" name="days" value={i}/>{d}</label>)}</div></fieldset>
- <label className="bc-label">Início do período<input className="bc-field" type="date" name="first" min={today()} defaultValue={today()} required/></label><label className="bc-label">Fim do período<input className="bc-field" type="date" name="last" min={today()} defaultValue={addDays(today(),90)} required/></label>
+ <label className="bc-label">Início do período<FieldDate className="bc-field"  name="first" min={today()} defaultValue={today()} required/></label><label className="bc-label">Fim do período<FieldDate className="bc-field"  name="last" min={today()} defaultValue={addDays(today(),90)} required/></label>
  <label className="bc-label">Horário inicial<input className="bc-field" type="time" name="start" required defaultValue="18:00"/></label><label className="bc-label">Horário final<input className="bc-field" type="time" name="end" required defaultValue="19:00"/></label>
  <div className="bc-class-days"><SubmitButton label="Criar turma e aulas" disabled={!ss.length||!active.length||!cs.length}/></div></form></section></>}</>
 }

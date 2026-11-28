@@ -1,0 +1,2 @@
+# UI-11
+Shared FieldDate using Radix Popover and React DayPicker (pt-BR), explicit local calendar dates, ISO form values, min/max, controlled and uncontrolled usage, native-dialog portal, keyboard navigation and reset. Migrated 9 date inputs across agenda, classes, public offers and demo. Service editor now uses Radix Dialog. Other dialogs, month/time inputs and full keyboard/mobile QA remain pending. No payment changes.

@@ -19,3 +19,6 @@ RLS, testes autenticados entre tenants, backups, monitoramento, LGPD, QA visual 
 ## M07 — Comercial
 Domínio, termos, privacidade, faturamento fiscal, piloto, programa fundadores.
 Design transversal: docs/UI-MOTION.md e Doop. Não anunciar como concluído o que estiver apenas na demo.
+
+## Prioridade revisada — produto antes de pagamentos
+Congelar integração financeira e enforcement comercial até conclusão dos fluxos operacionais, UI, onboarding e homologação. Não criar novas cobranças ou credenciais. UI-11: DatePicker compartilhado, Popover e Dialog do catálogo; validar no navegador. Próximos: edição de alunos e ciclo de matrícula, turmas, multiusuário, QA e documentação.
