@@ -8,7 +8,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test:billing": "node --experimental-strip-types --test tests/billing-provider.test.mjs",
-    "test": "node --experimental-strip-types --test tests/*.test.mjs"
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test:browser": "playwright test"
   },
   "engines": {
     "node": "22.x"
@@ -39,6 +40,7 @@
     "@types/react-dom": "19.2.3",
     "tailwindcss": "4.3.5",
     "@tailwindcss/postcss": "4.3.5",
-    "postcss": "8.5.6"
+    "postcss": "8.5.6",
+    "@playwright/test": "1.56.1"
   }
 }

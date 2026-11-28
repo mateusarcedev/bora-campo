@@ -1,0 +1,2 @@
+# UX-04 — Mobile experience
+Mobile agenda uses the same day/week court groups as desktop, with existing real request or demo callbacks; list does not imply availability. Tables use a single DOM with labels and mobile sorting; keyboard and server forms preserved. Touch targets and input typography improved, desktop layout retained. Browser regression suite runs demo at 390, 768, 1440px against local development server, asserts overflow, class dialog, agenda and nested select. Real authenticated QA remains pending. Payment configuration unchanged.

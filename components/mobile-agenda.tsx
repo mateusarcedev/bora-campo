@@ -1,0 +1,4 @@
+import type {ReactNode} from "react";
+export function MobileAgenda({groups}:{groups:{id:string;title:string;subtitle:string;entries:{id:string;title:string;time:string;status:string;tone:string;action:ReactNode}[];create:ReactNode}[]}){
+ return <div className="bc-mobile-agenda" aria-label="Agenda em lista"><p className="bc-copy">Confira os registros por espaço e dia. Use Nova reserva para escolher um horário.</p>{groups.map(g=><section key={g.id} className="mobile-agenda-group"><header><div><h3>{g.title}</h3><p>{g.subtitle}</p></div>{g.create}</header>{g.entries.length?<ul>{g.entries.map(e=><li key={e.id} className={"mobile-agenda-record "+e.tone}><div><strong>{e.title}</strong><small>{e.time}</small><span className={"demo-status "+e.tone}>{e.status}</span></div>{e.action}</li>)}</ul>:<p className="mobile-agenda-empty">Nenhum registro neste período.</p>}</section>)}</div>
+}
