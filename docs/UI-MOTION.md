@@ -15,3 +15,6 @@ Feedback 120ms, estado 180ms, overlay 220ms; easing cubic-bezier(.2,.8,.2,1). S�
 
 ## Gate de entrega
 Validar em 390, 768 e 1440px; keyboard, Escape, foco, contraste, estados vazios/erro/loading, reduced motion, ausência de layout shift e cliques responsivos. Conferir com Doop. Rodar build, testes do domínio e RLS. Não afirmar QA visual se não realizado.
+
+## UX-03 — implementação
+Motion (pacote `motion`, versão 14.14.0) usado em `components/app-motion.tsx`; MotionConfig no layout raiz, useReducedMotion e duração zero para preferências reduzidas. `lib/motion-tokens.ts` define feedback .12s, estado .18s e overlay .22s, curva [.2,.8,.2,1]. CSS usa os mesmos tokens em milissegundos. Feedback de ações é imediato e os live regions antigos não permanecem em exit. Detalhes novos têm entrada discreta; não remontar formulários ou rotas para animar. Indicador de envio segue useFormStatus real. Radix mantém controle de foco e overlays; CSS para estados de hover/foco e menus. Não animar a agenda ou a tabela inteira a cada clique. GSAP reservado a necessidade narrativa da landing; instaladores externos de skills continuam não executados. Validação: build, TypeScript, testes de tokens, smoke na demo; mobile/autenticado/reduced motion precisam de teste explícito.
