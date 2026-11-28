@@ -22,3 +22,5 @@ Design transversal: docs/UI-MOTION.md e Doop. Não anunciar como concluído o qu
 
 ## Prioridade revisada — produto antes de pagamentos
 Congelar integração financeira e enforcement comercial até conclusão dos fluxos operacionais, UI, onboarding e homologação. Não criar novas cobranças ou credenciais. UI-11: DatePicker compartilhado, Popover e Dialog do catálogo; validar no navegador. Próximos: edição de alunos e ciclo de matrícula, turmas, multiusuário, QA e documentação.
+
+M01.3 complemento: busca por nome/responsável e edição de cadastro do aluno, com RLS e atualização restrita aos campos de contato e nome. Testes de isolamento e imutabilidade do vínculo passaram. Matrícula, reajuste e renovação de turma ainda pendentes.
