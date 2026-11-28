@@ -11,7 +11,7 @@ M02: publicação opt-in por serviço/turma, disponibilidade real por data (loca
 ## M03 — Planos e assinaturas
 M03.1 catálogo comercial versionado, assinatura piloto por arena, teste Pro único de 720 horas por arena iniciado pelo proprietário, cálculo de expiração/entitlements no banco, preferência não vinculante, tela Meu plano, quotas iniciais em triggers. Enforcement desativado por padrão; revisão de cobertura e concorrência antes de ativar. M03.2 AbacatePay v2 sandbox: checkout, reconciliação e webhooks, sem cobranças reais até homologação e confirmação de elegibilidade. M03.3a ledger financeiro com clientes/checkout/assinaturas/faturas/pagamentos e caixa de eventos segregados por ambiente; produção bloqueada, constraints de deduplicação e integridade, histórico de faturas no painel. M03.3b processamento transacional de eventos autenticados, reconciliação, ciclo de assinatura, inadimplência, cancelamento, cupons e gestão de usuários pendentes. Pendente integração real, credenciais de sandbox, QA e ativação comercial.
 ## M04 — Super Admin
-RBAC não baseado em metadata editável, gestão clientes/assinaturas, auditoria, métricas e suporte.
+M04.1: RBAC privado, super_admin e support_readonly, painel /admin com métricas reais, busca/paginação de arenas e assinaturas, notas de suporte auditadas. Sem concessão automática de privilégio; provisionamento explícito necessário. Testes SQL de autorização/revogação e auditoria aprovados. Pendente gestão de assinaturas com gateway, cupons, permissões multiusuário, edição administrativa, homologação autenticada.
 ## M05 — Onboarding e comunicação
 E-mails, SMTP, recuperação, onboarding assistido e avisos.
 ## M06 — Segurança e QA

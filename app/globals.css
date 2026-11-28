@@ -136,3 +136,5 @@ input.bc-field:focus-visible,textarea.bc-field:focus-visible{outline:1px solid v
 @keyframes bc-select-in{from{opacity:0;transform:translateY(-3px) scale(.99)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.bc-select-content{animation:none}}
 @media(forced-colors:active){.bc-btn:focus-visible,.bc-select-trigger:focus-visible{outline:2px solid Highlight}.bc-select-item[data-highlighted]{outline:1px solid Highlight}}
+
+.platform-search,.platform-pagination{display:flex;align-items:end;gap:12px;padding:15px 18px;flex-wrap:wrap}.platform-search label{width:min(320px,100%)}.platform-note{display:grid;gap:8px;min-width:200px;margin-top:8px}.platform-note textarea{min-height:72px}.platform-pagination{justify-content:flex-end}.owner-table td{vertical-align:top}
