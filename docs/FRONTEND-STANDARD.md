@@ -47,3 +47,6 @@ Run installers only in a trusted development workspace after reviewing versions,
 
 ## Acceptance
 Every changed surface has screenshot evidence and verified interactions or an explicitly recorded pending check. No unapproved external packages, overlapping UI systems, unreviewed hooks, production test data, or silent changes to subscription and billing behavior.
+
+## Form controls — UI-09
+Use FieldSelect from components/field-select.tsx for single-value selects; it uses Radix and the local brand. Do not introduce new raw HTML selects in application screens. Button/link pointer focus must not paint an outer ring; keyboard focus must remain visible. Use subtle field border for text input focus. Native date/time controls may remain native. Verify dialogs, form values, reset, keyboard and mobile.
