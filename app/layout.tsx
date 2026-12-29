@@ -1,7 +1,7 @@
 import {AppMotion} from "@/components/app-motion";
 import {Notifications} from "@/components/notifications";
 import type {Metadata} from "next";import type {ReactNode} from "react";import "./globals.css";
-const origin="https://bora-campo.vercel.app";
+const origin="https://app.boracampo.xyz";
 const title="BoraCampo | Campos de futebol e quadras em Manaus";
 const description="Encontre campos de futebol society, beach tennis, vôlei e futevôlei em Manaus. Descubra arenas próximas, consulte endereços e fale com os estabelecimentos.";
 const indexable=process.env.VERCEL_ENV!=="preview";
