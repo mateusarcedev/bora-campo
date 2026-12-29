@@ -2,22 +2,22 @@
 
 Marketplace de arenas esportivas, reservas e gestão operacional.
 
-## Arquitetura prevista
+## Arquitetura
 
 - Next.js (App Router), TypeScript e Tailwind CSS.
 - Supabase: PostgreSQL, Auth, Storage e RLS para isolamento por arena.
-- Deploy na Vercel, independente da landing page.
+- Deploy na Vercel (https://bora-campo.vercel.app), independente da landing page.
 - Landing: https://github.com/mateusarcedev/bora-campo-landing
 
-## Escopo inicial
+## Escopo
 
-Marketplace e busca de arenas; página pública e fluxo de reserva; painel da arena com agenda e dashboard. O protótipo inclui cenários de pagamento no local/Pix e conflito de reserva; são referências de UX, não integrações implementadas.
+Marketplace de arenas, página pública, painel da arena (agenda, serviços, turmas, alunos, mensalidades, convênios manuais, pedidos públicos), teste de 30 dias e administração da plataforma. Demonstração em /demo com dados fictícios.
 
 ## Desenvolvimento
 
-O repositório está na fase de inicialização. A aplicação, dependências, migrations e testes ainda serão implementados. O design exportado do Claude Design será mantido como referência, sem utilizar seu runtime em produção.
+Node.js 22. `npm install`, `npm test`, `npm run typecheck`, `npm run build`.
 
-Nunca versionar credenciais ou chaves secretas. A prevenção de reservas sobrepostas deve ser garantida no banco, e não apenas na interface.
+Nunca versionar credenciais ou chaves secretas. A prevenção de reservas sobrepostas é garantida no banco (restrição de exclusão `calendar_no_overlap`), não apenas na interface.
 
 ## Autenticação (M03)
 
@@ -35,8 +35,14 @@ Proprietário: /painel/arenas. Cadastro e edição, campos ativos/inativos, faix
 
 /painel/agenda: dia, semana por campo, filtros, horários configurados, reservas manuais, bloqueios, cancelamento e pagamento. Manaus UTC-4; atualização periódica a cada 30 segundos sem interromper formulários. Reservas públicas e Realtime nativo pendentes. Ações verificam o proprietário e usam RLS; exclusão PostgreSQL protege conflitos. A referência visual é design/doop/ZscOBpX2nd.html e LKoQ9ia95S.html.
 
-## Oferta comercial vigente
-Novos proprietários de arenas: 30 dias de teste gratuito. Essencial R$ 79/mês e Pro R$ 129/mês (valores provisórios), sem alteração nos preços ou comissão. O módulo de assinaturas (M10) deverá controlar ativação, prazo, expiração e contratação; estes controles ainda não existem.
+## Assinaturas: o que está ativo
+
+Situação conferida no código em 2026-12-29:
+
+- **No sistema:** catálogo de planos, tela "Meu plano", início do teste Pro de 30 dias, registro de interesse em um plano e expiração calculada na consulta.
+- **Desligado por padrão:** aplicação dos limites do plano (`enforcement_enabled`).
+- **Não conectado:** `lib/billing/abacatepay.ts` (checkout sandbox e verificação de webhook) tem teste unitário, mas nenhuma rota da aplicação o utiliza. Não há cobrança nem ativação de plano pago.
+- **Preços no banco e na landing (provisórios):** Essencial R$ 59,90/mês, Pro R$ 99,90/mês e Premium R$ 149,90/mês (planejado).
 
 ## Diretório de arenas externas
 
